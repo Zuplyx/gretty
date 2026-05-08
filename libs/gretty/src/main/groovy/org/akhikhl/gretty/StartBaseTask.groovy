@@ -128,9 +128,12 @@ abstract class StartBaseTask extends DefaultTask {
       sconfig.systemProperty 'springloaded', 'exclusions=org.akhikhl.gretty..*'
     }
 
-    getJavaToolchainJvmExecutable().ifPresent({ jvmExecutable ->
-      sconfig.jvmExecutable(jvmExecutable)
-    })
+    // we should only overwrite here, if the user did not set an explicit value
+    if(!sconfig.jvmExecutable) {
+      getJavaToolchainJvmExecutable().ifPresent({ jvmExecutable ->
+        sconfig.jvmExecutable(jvmExecutable)
+      })
+    }
 
     for(Closure c in prepareServerConfigClosures) {
       c = c.rehydrate(sconfig, c.owner, c.thisObject)
