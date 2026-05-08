@@ -222,7 +222,8 @@ class TomcatServerConfigurer {
     if (webapp.springBoot) {
       context.addParameter('GRETTY_SPRING_BOOT_MAIN_CLASS', webapp.springBootMainClass)
     }
-    context.addLifecycleListener(new SpringloadedCleanup())
+    // TODO: do we need something like this?
+    //context.addLifecycleListener(new SpringloadedCleanup())
     context.setParentClassLoader(classLoader)
     context.setJarScanner(configurer.createJarScanner(context.getJarScanner(), new JarSkipPatterns()))
     context.setParentClassLoader(classLoader)

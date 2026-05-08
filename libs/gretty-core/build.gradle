@@ -29,7 +29,7 @@ tasks.processResources {
     tomcat11Version: project.tomcat11_version,
     tomcat11ServletApiVersion: project.tomcat11_servlet_api_version,
     springBootVersion: project.springBootVersion,
-    springLoadedVersion: project.springLoadedVersion,
+    hotswapAgentVersion: project.hotswapAgentVersion,
     springVersion: project.springVersion,
     asmVersion: project.asm_version
   ]

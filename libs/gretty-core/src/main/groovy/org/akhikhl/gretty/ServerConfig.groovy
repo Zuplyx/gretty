@@ -51,7 +51,7 @@ class ServerConfig {
 
   Boolean secureRandom
   String springBootVersion
-  String springLoadedVersion
+  String hotswapAgentVersion
   String springVersion
   Boolean singleSignOn
   /**

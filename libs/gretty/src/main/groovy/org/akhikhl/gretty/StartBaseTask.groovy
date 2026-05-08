@@ -124,8 +124,21 @@ abstract class StartBaseTask extends DefaultTask {
     }
 
     if(getManagedClassReload(sconfig)) {
-      sconfig.jvmArgs '-javaagent:' + project.configurations.grettySpringLoaded.singleFile.absolutePath, '-noverify'
-      sconfig.systemProperty 'springloaded', 'exclusions=org.akhikhl.gretty..*'
+        sconfig.jvmArgs '-javaagent:' + project.configurations.grettyHotswapAgent.singleFile.absolutePath +
+                '=autoHotswap=true',
+              // enable enhanced class redefinition so all agent operations work
+              // TODO: This will fail on non-DCEVM JVM (e.g. not Jetbrains Runtime). Maybe we should deliberately request JBR via toolchains
+              '-XX:+AllowEnhancedClassRedefinition',
+                // TODO: move exclude to a properties file excludedClassLoaderPatterns=org\.akhikhl\.gretty.*
+              '-noverify',
+              // we need to open several jdk classes for the agent to work
+              '--add-opens=java.base/java.lang=ALL-UNNAMED',
+              '--add-opens=java.base/java.io=ALL-UNNAMED',
+              '--add-opens=java.base/java.util=ALL-UNNAMED',
+              '--add-opens=java.base/java.util.concurrent=ALL-UNNAMED',
+              '--add-opens=java.base/sun.nio.ch=ALL-UNNAMED',
+              '--add-opens=java.desktop/java.beans=ALL-UNNAMED',
+              '--add-opens=java.desktop/com.sun.beans=ALL-UNNAMED'
     }
 
     // we should only overwrite here, if the user did not set an explicit value
@@ -185,6 +198,7 @@ abstract class StartBaseTask extends DefaultTask {
     }
   }
 
+  // TODO: this should be a convention, but overridable by the user with a specific toolchain for the task
   private Optional<JavaLauncher> getJavaToolchainLauncher() {
     Optional<JavaToolchainService> toolchainService = Optional.ofNullable(project.extensions.findByName('javaToolchains'))
             .filter({ it instanceof JavaToolchainService })

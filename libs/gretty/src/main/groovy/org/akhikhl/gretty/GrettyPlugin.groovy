@@ -48,7 +48,7 @@ class GrettyPlugin implements Plugin<Project> {
         extendsFrom project.configurations.gretty
         exclude group: 'org.springframework.boot'
       }
-      grettySpringLoaded {
+      grettyHotswapAgent {
         transitive = false
       }
       grettyProductRuntime
@@ -83,13 +83,13 @@ class GrettyPlugin implements Plugin<Project> {
 
     String grettyVersion = Externalized.getString('grettyVersion')
     String springBootVersion = project.gretty.springBootVersion ?: (project.hasProperty('springBootVersion') ? project.springBootVersion : Externalized.getString('springBootVersion'))
-    String springLoadedVersion = project.gretty.springLoadedVersion ?: (project.hasProperty('springLoadedVersion') ? project.springLoadedVersion : Externalized.getString('springLoadedVersion'))
+    String hotswapAgentVersion = project.gretty.hotswapAgentVersion ?: (project.hasProperty('hotswapAgentVersion') ? project.hotswapAgentVersion : Externalized.getString('hotswapAgentVersion'))
     String springVersion = project.gretty.springVersion ?: (project.hasProperty('springVersion') ? project.springVersion : Externalized.getString('springVersion'))
 
     project.dependencies {
       grettyStarter "org.gretty:gretty-starter:$grettyVersion"
       grettyStarter ProjectUtils.getCurrentGroovy(project).dependencies
-      grettySpringLoaded "org.springframework:springloaded:$springLoadedVersion"
+      grettyHotswapAgent "org.hotswapagent:hotswap-agent-core:$hotswapAgentVersion"
     }
 
     ServletContainerConfig.getConfig(project.gretty.servletContainer).with { config ->

@@ -69,7 +69,7 @@ class JarSkipPatterns {
     'jcl-over-slf4j*.jar',
     'jul-to-slf4j*.jar',
     'logback*.jar',
-    'springloaded*.jar',
+    'hotswap-agent-core*.jar',
     'sysout-over-slf4j*.jar',
     'tomcat-embed*.jar',
     'velocity-*.jar' ]
